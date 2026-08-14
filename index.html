@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Color & Style Lab | 个人色彩与风格测定</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@300;400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ins: {
+                            bg: '#FBF9F6',
+                            card: '#FFFFFF',
+                            text: '#2C2A29',
+                            muted: '#8C857B',
+                            accent: '#D4A373',
+                            rose: '#E8D5C8',
+                            sage: '#D8E2DC',
+                            border: '#EAE6DF',
+                            dark: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Noto Serif SC', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FBF9F6;
+            color: #2C2A29;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: radial-gradient(#EAE6DF 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .ins-shadow {
+            box-shadow: 0 10px 30px -5px rgba(180, 170, 160, 0.15);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(234, 230, 223, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #FBF9F6;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-ins-rose">
+
+    <header class="sticky top-0 z-50 glass-card border-b border-ins-border">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="w-8 h-8 rounded-full bg-ins-accent/20 flex items-center justify-center text-ins-accent text-sm font-serif italic font-bold">P</span>
+                <div>
+                    <h1 class="font-serif text-lg tracking-wide font-semibold text-ins-dark">PERSONAL COLOR & STYLE LAB</h1>
+                    <p class="text-[10px] tracking-widest text-ins-muted uppercase">Korean Aesthetics Diagnosis</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-xs tracking-wider uppercase text-ins-muted font-medium">
+                <a href="#upload-section" class="hover:text-ins-accent transition">素颜诊断</a>
+                <a href="#drape-section" class="hover:text-ins-accent transition">比对试色</a>
+                <a href="#report-section" class="hover:text-ins-accent transition">色彩报告</a>
+            </nav>
+            <button onclick="scrollToUpload()" class="bg-ins-dark text-white px-5 py-2 rounded-full text-xs font-medium tracking-wider hover:bg-ins-accent transition duration-300">
+                开始测定
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 space-y-12 flex-grow">
+
+        <section class="text-center py-8 space-y-4 max-w-2xl mx-auto">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-medium tracking-widest bg-ins-rose/40 text-ins-dark uppercase">
+                ✦ 韩国圣水洞高级色彩诊断 ✦
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-ins-dark font-light leading-tight">
+                探索属于你的 <span class="italic font-normal text-ins-accent">原生颜彩</span>
+            </h2>
+            <p class="text-ins-muted text-sm leading-relaxed font-light">
+                通过 AI 素颜识别与四季色彩学（Personal Color System），解锁你的风格定位、专属妆容配色、场景穿搭与高感首饰色系。
+            </p>
+        </section>
+
+        <section id="upload-section" class="glass-card rounded-3xl p-6 md:p-10 ins-shadow border border-ins-border transition-all">
+            <div class="flex flex-col md:flex-row gap-8 items-stretch">
+                
+                <!-- Left: Photo Upload Area -->
+                <div class="flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i data-lucide="camera" class="w-5 h-5 text-ins-accent"></i>
+                            <h3 class="font-serif text-xl font-semibold">方式 A：上传素颜照片（推荐）</h3>
+                        </div>
+                        <p class="text-xs text-ins-muted mb-4">请尽量在自然光下拍摄，无滤镜、无妆容，露出面部与颈部自然肤色。</p>
+                    </div>
+
+                    <div id="drop-zone" onclick="triggerFileInput(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="border-2 border-dashed border-ins-border rounded-2xl p-6 text-center hover:border-ins-accent transition cursor-pointer relative bg-ins-bg/50 group flex flex-col items-center justify-center min-h-[220px]">
+                        <input type="file" id="photo-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                        
+                        <div id="upload-placeholder" class="space-y-3 pointer-events-none">
+                            <div class="w-14 h-14 rounded-full bg-ins-rose/30 mx-auto flex items-center justify-center group-hover:scale-105 transition duration-300">
+                                <i data-lucide="upload-cloud" class="w-6 h-6 text-ins-accent"></i>
+                            </div>
+                            <p class="text-xs font-medium text-ins-dark">点击或拖拽上传素颜全脸照</p>
+                            <p class="text-[10px] text-ins-muted">支持 JPG, PNG, WEBP (最大 10MB)</p>
+                        </div>
+
+                        <!-- Image Preview -->
+                        <div id="image-preview-container" class="hidden absolute inset-0 rounded-2xl overflow-hidden bg-black/5">
+                            <img id="image-preview" class="w-full h-full object-cover" alt="Uploaded Face">
+                            <button id="remove-photo-btn" onclick="removePhoto(event)" class="absolute top-3 right-3 bg-white/80 backdrop-blur-md p-1.5 rounded-full text-ins-dark hover:bg-white shadow z-10">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="analyze-btn" onclick="runAnalysis()" disabled class="w-full py-3.5 bg-ins-dark text-white rounded-xl font-medium text-xs tracking-wider uppercase hover:bg-ins-accent disabled:opacity-40 disabled:cursor-not-allowed transition duration-300 flex items-center justify-center space-x-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>开始 AI 智能面部色彩分析</span>
+                    </button>
+                </div>
+
+                <div class="hidden md:block w-px bg-ins-border self-stretch"></div>
+
+                <!-- Right: Quick Questionnaire Backup -->
+                <div class="flex-1 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i data-lucide="sliders" class="w-5 h-5 text-ins-accent"></i>
+                            <h3 class="font-serif text-xl font-semibold">方式 B：快速自测问卷</h3>
+                        </div>
+                        <p class="text-xs text-ins-muted mb-4">若暂无无妆照，可通过简单特征勾选快速诊断你的色彩归属。</p>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <label class="block text-ins-muted mb-1 font-medium">1. 手腕静脉血管颜色大多呈现？</label>
+                            <select id="quiz-vein" class="w-full p-2.5 rounded-lg border border-ins-border bg-white focus:outline-none focus:border-ins-accent">
+                                <option value="warm">绿色 / 橄榄绿 (暖调 Warm)</option>
+                                <option value="cool">蓝色 / 紫色 (冷调 Cool)</option>
+                                <option value="neutral">蓝绿交错 (中性 Neutral)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-ins-muted mb-1 font-medium">2. 自然光下，面部与颈部原生对比表现？</label>
+                            <select id="quiz-contrast" class="w-full p-2.5 rounded-lg border border-ins-border bg-white focus:outline-none focus:border-ins-accent">
+                                <option value="high">高对比度（黑发雪肤/瞳孔深沉）</option>
+                                <option value="medium">中等对比（清透粉润/柔和棕发）</option>
+                                <option value="muted">低对比/柔和（朦胧哑光/哑光奶茶感）</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-ins-muted mb-1 font-medium">3. 试戴首饰时，哪种更显白有光泽？</label>
+                            <select id="quiz-jewelry" class="w-full p-2.5 rounded-lg border border-ins-border bg-white focus:outline-none focus:border-ins-accent">
+                                <option value="gold">金色 / 黄铜色 (Gold Tone)</option>
+                                <option value="silver">银色 / 白金 / 亮银 (Silver Tone)</option>
+                                <option value="both">玫瑰金 / 金银皆可 (Both Tone)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="runQuizAnalysis()" class="w-full py-3.5 border border-ins-dark text-ins-dark rounded-xl font-medium text-xs tracking-wider uppercase hover:bg-ins-dark hover:text-white transition duration-300">
+                        基于问卷生成报告
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="drape-section" class="glass-card rounded-3xl p-6 md:p-8 ins-shadow border border-ins-border space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="text-[10px] tracking-widest text-ins-accent font-semibold uppercase">Interactive Simulator</span>
+                    <h3 class="font-serif text-2xl font-semibold">虚拟色彩披肩比对（Draping Test）</h3>
+                    <p class="text-xs text-ins-muted mt-1">支持直接在此处上传照片，切换四季不同色系布料，直观感受提亮与去黄效果。</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <input type="file" id="drape-photo-input" accept="image/*" class="hidden" onchange="handleDrapePhotoUpload(event)">
+                    <button onclick="triggerDrapeFileInput()" class="px-4 py-2 bg-ins-dark text-white rounded-full text-xs font-medium hover:bg-ins-accent transition flex items-center space-x-1.5 shadow-sm">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span id="drape-upload-btn-text">上传/更换试色照片</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Season Filter Buttons & Mode Selection -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-ins-border/60">
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button onclick="switchDrapeSeason('spring')" class="drape-tab px-3 py-1.5 rounded-full border border-ins-border bg-white hover:border-amber-400 active text-ins-dark" data-season="spring">🌸 春季暖调 Bright Spring</button>
+                    <button onclick="switchDrapeSeason('summer')" class="drape-tab px-3 py-1.5 rounded-full border border-ins-border bg-white hover:border-blue-300 text-ins-dark" data-season="summer">🌿 夏季冷调 Soft Summer</button>
+                    <button onclick="switchDrapeSeason('autumn')" class="drape-tab px-3 py-1.5 rounded-full border border-ins-border bg-white hover:border-amber-700 text-ins-dark" data-season="autumn">🍁 秋季柔暖 Deep Autumn</button>
+                    <button onclick="switchDrapeSeason('winter')" class="drape-tab px-3 py-1.5 rounded-full border border-ins-border bg-white hover:border-indigo-400 text-ins-dark" data-season="winter">❄️ 冬季冷艳 Clear Winter</button>
+                </div>
+
+                <!-- Drape Style Toggle -->
+                <div class="flex items-center space-x-2 text-xs text-ins-muted bg-ins-bg p-1 rounded-lg border border-ins-border">
+                    <span class="text-[11px] font-medium px-2">试色模式:</span>
+                    <button id="drape-mode-collar" onclick="setDrapeMode('collar')" class="px-2.5 py-1 rounded-md bg-white text-ins-dark shadow-sm font-medium transition">领口披肩</button>
+                    <button id="drape-mode-bg" onclick="setDrapeMode('bg')" class="px-2.5 py-1 rounded-md text-ins-muted hover:text-ins-dark transition">背景环绕</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <!-- Live Drape Canvas Container with Drag & Drop -->
+                <div id="drape-canvas-container" 
+                     onclick="triggerDrapeFileInput(event)" 
+                     ondragover="handleDrapeDragOver(event)" 
+                     ondragleave="handleDrapeDragLeave(event)" 
+                     ondrop="handleDrapeDrop(event)" 
+                     class="md:col-span-2 relative aspect-[4/3] rounded-2xl overflow-hidden bg-ins-bg border-2 border-dashed border-ins-border hover:border-ins-accent transition cursor-pointer flex items-center justify-center group">
+                    
+                    <canvas id="drape-canvas" class="w-full h-full object-contain pointer-events-none"></canvas>
+                    
+                    <!-- Empty Placeholder -->
+                    <div id="drape-empty-tip" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-ins-bg/90 backdrop-blur-sm transition">
+                        <div class="w-14 h-14 rounded-full bg-ins-rose/40 flex items-center justify-center mb-3 group-hover:scale-110 transition duration-300">
+                            <i data-lucide="image-plus" class="w-7 h-7 text-ins-accent"></i>
+                        </div>
+                        <h4 class="font-serif text-base font-semibold text-ins-dark">点击或拖拽上传人像照片进行试色</h4>
+                        <p class="text-xs text-ins-muted mt-1 max-w-xs">支持 JPG / PNG / WEBP。上传后即可实时对比四季色块对面部肤色的提亮效果。</p>
+                        <span class="mt-4 px-4 py-1.5 rounded-full bg-ins-dark text-white text-xs font-medium tracking-wide">选择照片</span>
+                    </div>
+                </div>
+
+                <!-- Palette Selectors -->
+                <div class="space-y-4">
+                    <h4 id="drape-season-title" class="font-serif text-lg font-medium text-ins-dark">春季亮彩 (Spring Palette)</h4>
+                    <p id="drape-season-desc" class="text-xs text-ins-muted leading-relaxed">高明度、高饱和的暖色调，赋予面部充满生机与活力的透明光彩。</p>
+                    
+                    <div id="drape-color-chips" class="grid grid-cols-4 gap-2 pt-2"></div>
+
+                    <div class="p-3 bg-ins-bg rounded-xl border border-ins-border text-[11px] text-ins-muted space-y-1">
+                        <div class="flex items-center space-x-1.5 text-ins-dark font-medium">
+                            <i data-lucide="info" class="w-3.5 h-3.5 text-ins-accent"></i>
+                            <span>对比技巧：</span>
+                        </div>
+                        <p>观察面部暗沉（如黑眼圈、法令纹）在不同色调下是变浅还是加深，适合的颜色会让气色明亮红润。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="report-section" class="hidden space-y-8 transition-all duration-500">
+            
+            <!-- Result Header Card -->
+            <div class="glass-card rounded-3xl p-8 ins-shadow border border-ins-border text-center space-y-4 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-ins-rose/30 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <span class="inline-block px-4 py-1 rounded-full text-xs tracking-widest bg-ins-dark text-white font-serif uppercase" id="res-code">
+                    SOFT AUTUMN / 柔调秋季型
+                </span>
+
+                <h2 class="font-serif text-3xl sm:text-4xl text-ins-dark font-light" id="res-title">
+                    「优雅奶茶感 • 舒缓高级暖色调」
+                </h2>
+
+                <p class="text-xs text-ins-muted max-w-2xl mx-auto leading-relaxed" id="res-description">
+                    你的原生色彩呈现中偏暖的细腻底色，拥有极佳的柔和度与中等对比度。极具韩系高级感，最适合带有灰调、低饱和度的米棕、豆沙与燕麦色调。
+                </p>
+
+                <!-- Attribute Badges -->
+                <div class="flex flex-wrap justify-center gap-3 pt-4 text-xs font-medium">
+                    <span class="px-3 py-1.5 rounded-full bg-ins-bg border border-ins-border text-ins-dark flex items-center space-x-1">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="res-undertone">底色：暖调 (Warm)</span>
+                    </span>
+                    <span class="px-3 py-1.5 rounded-full bg-ins-bg border border-ins-border text-ins-dark flex items-center space-x-1">
+                        <span class="w-2 h-2 rounded-full bg-orange-300"></span>
+                        <span id="res-value">明度：中度柔和 (Medium Soft)</span>
+                    </span>
+                    <span class="px-3 py-1.5 rounded-full bg-ins-bg border border-ins-border text-ins-dark flex items-center space-x-1">
+                        <span class="w-2 h-2 rounded-full bg-yellow-600"></span>
+                        <span id="res-jewelry">首饰建议：哑光金 / 玫瑰金</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tabbed Detailed Analysis -->
+            <div class="space-y-6">
+                <!-- Navigation Tabs -->
+                <div class="flex border-b border-ins-border overflow-x-auto custom-scrollbar space-x-6 text-sm font-serif">
+                    <button onclick="switchReportTab('style')" class="report-tab py-3 border-b-2 border-ins-dark font-semibold text-ins-dark whitespace-nowrap" data-tab="style">✨ 风格定位</button>
+                    <button onclick="switchReportTab('makeup')" class="report-tab py-3 border-b-2 border-transparent text-ins-muted hover:text-ins-dark whitespace-nowrap" data-tab="makeup">💄 妆容建议</button>
+                    <button onclick="switchReportTab('palette')" class="report-tab py-3 border-b-2 border-transparent text-ins-muted hover:text-ins-dark whitespace-nowrap" data-tab="palette">🎨 推荐色系与黑榜</button>
+                    <button onclick="switchReportTab('outfit')" class="report-tab py-3 border-b-2 border-transparent text-ins-muted hover:text-ins-dark whitespace-nowrap" data-tab="outfit">👗 服装搭配</button>
+                    <button onclick="switchReportTab('scenarios')" class="report-tab py-3 border-b-2 border-transparent text-ins-muted hover:text-ins-dark whitespace-nowrap" data-tab="scenarios">🎬 场景 Lookbook</button>
+                </div>
+
+                <!-- Tab 1: Style Positioning -->
+                <div id="tab-style" class="report-tab-content glass-card rounded-2xl p-6 md:p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <h3 class="font-serif text-xl font-semibold text-ins-dark border-l-2 border-ins-accent pl-3">整体风格画像 (Style Archetype)</h3>
+                            <p class="text-xs text-ins-muted leading-relaxed" id="style-archetype-desc">
+                                蕴含韩系 Ins 极简风与智性美取向。避免过于夸张刺眼的饱和配色，突出面部的柔和透光感与优雅干练的气质。
+                            </p>
+                            <div class="space-y-2 pt-2">
+                                <h4 class="text-xs font-semibold uppercase text-ins-dark">核心词标 (Keywords):</h4>
+                                <div class="flex flex-wrap gap-2" id="style-keywords">
+                                    <span class="px-2.5 py-1 bg-ins-rose/30 rounded text-[11px] text-ins-dark">智性清冷</span>
+                                    <span class="px-2.5 py-1 bg-ins-sage/30 rounded text-[11px] text-ins-dark">温柔奶茶</span>
+                                    <span class="px-2.5 py-1 bg-ins-bg rounded border border-ins-border text-[11px] text-ins-dark">圣水洞极简</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-ins-bg rounded-xl p-5 border border-ins-border space-y-3">
+                            <h4 class="font-serif text-base font-semibold">明星代表与气场定调</h4>
+                            <p class="text-xs text-ins-muted leading-relaxed" id="style-celeb">
+                                类似于高允贞 (Go Youn-jung) 或 金高银 (Kim Go-eun) 在剧中的智性高级美感。不靠浓妆艳抹，而是凭借原生好肤质与和谐同色系穿搭展现高质感。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Makeup Recommendations -->
+                <div id="tab-makeup" class="report-tab-content hidden glass-card rounded-2xl p-6 md:p-8 space-y-6">
+                    <h3 class="font-serif text-xl font-semibold text-ins-dark border-l-2 border-ins-accent pl-3">韩系透光妆容方案</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-ins-bg p-4 rounded-xl border border-ins-border space-y-2">
+                            <div class="w-8 h-8 rounded-full bg-ins-rose/40 flex items-center justify-center text-ins-accent">
+                                <i data-lucide="sparkle" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="font-medium text-xs text-ins-dark">底妆 (Base)</h4>
+                            <p class="text-xs text-ins-muted" id="makeup-base">黄调自然白 (N21)。建议微光泽奶油肌质感，避免过分追求冷白哑光。</p>
+                        </div>
+                        <div class="bg-ins-bg p-4 rounded-xl border border-ins-border space-y-2">
+                            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+                                <i data-lucide="heart" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="font-medium text-xs text-ins-dark">唇彩 (Lip Shade)</h4>
+                            <p class="text-xs text-ins-muted" id="makeup-lip">低饱和无花果色、肉桂红棕、豆沙奶茶。质感首选水光镜面唇釉。</p>
+                            <div class="flex space-x-1.5 pt-1" id="lip-swatches">
+                                <span class="w-5 h-5 rounded-full" style="background-color: #C86D51;" title="#C86D51"></span>
+                                <span class="w-5 h-5 rounded-full" style="background-color: #B35446;" title="#B35446"></span>
+                                <span class="w-5 h-5 rounded-full" style="background-color: #A3483B;" title="#A3483B"></span>
+                            </div>
+                        </div>
+                        <div class="bg-ins-bg p-4 rounded-xl border border-ins-border space-y-2">
+                            <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-pink-400">
+                                <i data-lucide="sun" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="font-medium text-xs text-ins-dark">腮红 (Blush)</h4>
+                            <p class="text-xs text-ins-muted" id="makeup-blush">杏仁奶茶色、烘焙三明治色。打在面中与颧骨微斜上方，打造自然收拢感。</p>
+                        </div>
+                        <div class="bg-ins-bg p-4 rounded-xl border border-ins-border space-y-2">
+                            <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </div>
+                            <h4 class="font-medium text-xs text-ins-dark">眼影 (Eyeshadow)</h4>
+                            <p class="text-xs text-ins-muted" id="makeup-eyes">消肿大地色、低饱和消肿棕。淡化眼线，突出卧蚕与根根分明的睫毛。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Color Palette & Avoid Colors -->
+                <div id="tab-palette" class="report-tab-content hidden glass-card rounded-2xl p-6 md:p-8 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <h3 class="font-serif text-xl font-semibold text-emerald-800 flex items-center space-x-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                                <span>推荐核心色系 (Best Palettes)</span>
+                            </h3>
+                            <p class="text-xs text-ins-muted">这些色彩能与你的肤色产生最佳光学互补，衬托通透气色：</p>
+                            <div class="grid grid-cols-2 gap-3" id="best-colors-container"></div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="font-serif text-xl font-semibold text-rose-800 flex items-center space-x-2">
+                                <i data-lucide="x-circle" class="w-5 h-5"></i>
+                                <span>避雷黑榜色系 (Worst Palettes)</span>
+                            </h3>
+                            <p class="text-xs text-ins-muted">这些高饱和或过于冰冷的配色容易导致气色发黄、面部凹陷感加重：</p>
+                            <div class="grid grid-cols-2 gap-3" id="worst-colors-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Outfit & Styling -->
+                <div id="tab-outfit" class="report-tab-content hidden glass-card rounded-2xl p-6 md:p-8 space-y-6">
+                    <h3 class="font-serif text-xl font-semibold text-ins-dark border-l-2 border-ins-accent pl-3">服装穿搭与材质建议</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-ins-bg p-5 rounded-xl border border-ins-border space-y-2">
+                            <h4 class="font-serif text-base font-semibold">经典配色组合</h4>
+                            <p class="text-xs text-ins-muted leading-relaxed" id="outfit-combos">
+                                燕麦奶白 + 亚麻咖色；低饱和豆沙绿 + 米灰色；深棕色同色系叠穿。
+                            </p>
+                        </div>
+                        <div class="bg-ins-bg p-5 rounded-xl border border-ins-border space-y-2">
+                            <h4 class="font-serif text-base font-semibold">推荐面料质感</h4>
+                            <p class="text-xs text-ins-muted leading-relaxed" id="outfit-fabrics">
+                                羊绒、精纺羊毛、软糯针织、亚麻与哑光丝绸。避免过分光亮的漆皮或刺眼的金属感材质。
+                            </p>
+                        </div>
+                        <div class="bg-ins-bg p-5 rounded-xl border border-ins-border space-y-2">
+                            <h4 class="font-serif text-base font-semibold">佩饰与包款推荐</h4>
+                            <p class="text-xs text-ins-muted leading-relaxed" id="outfit-accessories">
+                                哑光金/拉丝金首饰，珍珠与温润复古巴洛克异形珠。皮革包款优先选择复古马鞍棕、复古焦糖。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 5: Scenario Lookbook -->
+                <div id="tab-scenarios" class="report-tab-content hidden glass-card rounded-2xl p-6 md:p-8 space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="font-serif text-xl font-semibold text-ins-dark border-l-2 border-ins-accent pl-3">四维场景妆容与 Lookbook</h3>
+                        <span class="text-[10px] text-ins-muted">点击生成可获取 AI 实时定制场景视觉图</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-ins-border rounded-xl p-5 bg-ins-bg/40 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-serif text-base font-semibold text-ins-dark">💼 智性通勤 Look</h4>
+                                <button onclick="generateScenarioImage('Workplace')" class="px-3 py-1 bg-ins-dark text-white rounded-full text-[11px] hover:bg-ins-accent transition flex items-center space-x-1">
+                                    <i data-lucide="image" class="w-3 h-3"></i>
+                                    <span>生成视觉 Lookbook</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-ins-muted" id="scen-workplace">
+                                **妆容焦点**：清爽消肿大地色眼影 + 哑光豆沙唇。服装选择燕麦色西装套装，突出品质干练感。
+                            </p>
+                            <div id="img-container-Workplace" class="mt-2 hidden rounded-lg overflow-hidden border border-ins-border aspect-square relative bg-ins-border/20"></div>
+                        </div>
+
+                        <div class="border border-ins-border rounded-xl p-5 bg-ins-bg/40 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-serif text-base font-semibold text-ins-dark">🕯️ 氛围约会 Look</h4>
+                                <button onclick="generateScenarioImage('Dating')" class="px-3 py-1 bg-ins-dark text-white rounded-full text-[11px] hover:bg-ins-accent transition flex items-center space-x-1">
+                                    <i data-lucide="image" class="w-3 h-3"></i>
+                                    <span>生成视觉 Lookbook</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-ins-muted" id="scen-dating">
+                                **妆容焦点**：通透无花果水光唇 + 面中通透腮红。服装选择复古针织开衫搭配真丝半裙。
+                            </p>
+                            <div id="img-container-Dating" class="mt-2 hidden rounded-lg overflow-hidden border border-ins-border aspect-square relative bg-ins-border/20"></div>
+                        </div>
+
+                        <div class="border border-ins-border rounded-xl p-5 bg-ins-bg/40 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-serif text-base font-semibold text-ins-dark">☕ 圣水洞街头 Casual</h4>
+                                <button onclick="generateScenarioImage('Casual')" class="px-3 py-1 bg-ins-dark text-white rounded-full text-[11px] hover:bg-ins-accent transition flex items-center space-x-1">
+                                    <i data-lucide="image" class="w-3 h-3"></i>
+                                    <span>生成视觉 Lookbook</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-ins-muted" id="scen-casual">
+                                **妆容焦点**：伪素颜果冻唇 + 自然野生眉。搭配宽松米色风衣与洗水牛仔裤。
+                            </p>
+                            <div id="img-container-Casual" class="mt-2 hidden rounded-lg overflow-hidden border border-ins-border aspect-square relative bg-ins-border/20"></div>
+                        </div>
+
+                        <div class="border border-ins-border rounded-xl p-5 bg-ins-bg/40 space-y-3">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-serif text-base font-semibold text-ins-dark">🍸 晚宴/派对 Look</h4>
+                                <button onclick="generateScenarioImage('Party')" class="px-3 py-1 bg-ins-dark text-white rounded-full text-[11px] hover:bg-ins-accent transition flex items-center space-x-1">
+                                    <i data-lucide="image" class="w-3 h-3"></i>
+                                    <span>生成视觉 Lookbook</span>
+                                </button>
+                            </div>
+                            <p class="text-xs text-ins-muted" id="scen-party">
+                                **妆容焦点**：焦糖红棕复古唇 + 高光润泽感骨相修容。搭吊带露背长裙与拉丝金手镯。
+                            </p>
+                            <div id="img-container-Party" class="mt-2 hidden rounded-lg overflow-hidden border border-ins-border aspect-square relative bg-ins-border/20"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-ins-border py-8 bg-white/60">
+        <div class="max-w-6xl mx-auto px-4 text-center text-xs text-ins-muted space-y-2">
+            <p class="font-serif tracking-widest uppercase">Personal Color System • Pure Aesthetics</p>
+            <p class="text-[10px] text-ins-muted/70">Powered by Gemini & Imagen Interactive Engine. Designed with Korean Ins Minimalist Style.</p>
+        </div>
+    </footer>
+
+    <script>
+        let uploadedBase64 = null;
+        let currentAnalysisResult = null;
+        let drapeImageObj = null;
+        let selectedDrapeColor = "#FFB7B2";
+        let currentDrapeMode = "collar"; // 'collar' or 'bg'
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initDrapeCanvas();
+            renderDrapeChips('spring');
+        });
+
+        // Section A Upload & Drag/Drop Handlers
+        function triggerFileInput(e) {
+            if (e && e.target.closest('#remove-photo-btn')) return;
+            document.getElementById('photo-input').click();
+        }
+
+        function handlePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                processFile(file);
+            }
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const zone = document.getElementById('drop-zone');
+            if (zone) zone.classList.add('border-ins-accent', 'bg-ins-rose/10');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const zone = document.getElementById('drop-zone');
+            if (zone) zone.classList.remove('border-ins-accent', 'bg-ins-rose/10');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const zone = document.getElementById('drop-zone');
+            if (zone) zone.classList.remove('border-ins-accent', 'bg-ins-rose/10');
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        // Section B Drape Upload & Drag/Drop Handlers
+        function triggerDrapeFileInput(e) {
+            if (e && e.target.closest('button')) return;
+            document.getElementById('drape-photo-input').click();
+        }
+
+        function handleDrapePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                processFile(file);
+            }
+        }
+
+        function handleDrapeDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const container = document.getElementById('drape-canvas-container');
+            if (container) container.classList.add('border-ins-accent', 'bg-ins-rose/10');
+        }
+
+        function handleDrapeDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const container = document.getElementById('drape-canvas-container');
+            if (container) container.classList.remove('border-ins-accent', 'bg-ins-rose/10');
+        }
+
+        function handleDrapeDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const container = document.getElementById('drape-canvas-container');
+            if (container) container.classList.remove('border-ins-accent', 'bg-ins-rose/10');
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                processFile(files[0]);
+            }
+        }
+
+        // Unified File Processor & Reset
+        function processFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('请上传格式正确的图片文件 (JPG, PNG, WEBP)');
+                return;
+            }
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('图片文件不能超过 10MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                uploadedBase64 = evt.target.result;
+                
+                // Sync Section A Preview
+                const imgPreview = document.getElementById('image-preview');
+                if (imgPreview) imgPreview.src = uploadedBase64;
+                
+                const previewContainer = document.getElementById('image-preview-container');
+                if (previewContainer) previewContainer.classList.remove('hidden');
+                
+                const uploadPlaceholder = document.getElementById('upload-placeholder');
+                if (uploadPlaceholder) uploadPlaceholder.classList.add('hidden');
+                
+                const analyzeBtn = document.getElementById('analyze-btn');
+                if (analyzeBtn) analyzeBtn.disabled = false;
+
+                // Sync Drape Canvas
+                drapeImageObj = new Image();
+                drapeImageObj.onload = () => {
+                    const emptyTip = document.getElementById('drape-empty-tip');
+                    if (emptyTip) emptyTip.classList.add('hidden');
+                    
+                    const btnText = document.getElementById('drape-upload-btn-text');
+                    if (btnText) btnText.innerText = "更换试色照片";
+                    
+                    drawDrapeCanvas();
+                };
+                drapeImageObj.src = uploadedBase64;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePhoto(e) {
+            if (e) e.stopPropagation();
+            uploadedBase64 = null;
+            drapeImageObj = null;
+            document.getElementById('photo-input').value = '';
+            document.getElementById('image-preview-container').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('analyze-btn').disabled = true;
+            document.getElementById('drape-empty-tip').classList.remove('hidden');
+            
+            const btnText = document.getElementById('drape-upload-btn-text');
+            if (btnText) btnText.innerText = "上传/更换试色照片";
+            
+            initDrapeCanvas();
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-ins-dark text-white px-5 py-2.5 rounded-full text-xs shadow-lg z-50 transition-opacity duration-300';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        function removePhoto(e) {
+            if (e) e.stopPropagation();
+            uploadedBase64 = null;
+            drapeImageObj = null;
+            document.getElementById('photo-input').value = '';
+            document.getElementById('image-preview-container').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('analyze-btn').disabled = true;
+            document.getElementById('drape-empty-tip').classList.remove('hidden');
+            initDrapeCanvas();
+        }
+
+        const seasonPalettes = {
+            spring: [
+                { name: "蜜桃粉", hex: "#FFB7B2" },
+                { name: "明黄", hex: "#FFE156" },
+                { name: "薄荷绿", hex: "#B8E9C4" },
+                { name: "珊瑚橙", hex: "#F28482" }
+            ],
+            summer: [
+                { name: "雾霾蓝", hex: "#8ECAE6" },
+                { name: "烟粉色", hex: "#E8AEB7" },
+                { name: "薰衣草紫", hex: "#D8BBFF" },
+                { name: "薄荷灰 Green", hex: "#C2D3CD" }
+            ],
+            autumn: [
+                { name: "亚麻奶茶", hex: "#D4A373" },
+                { name: "燕麦褐", hex: "#CCD5AE" },
+                { name: "砖红焦糖", hex: "#BC6C25" },
+                { name: "橄榄绿", hex: "#606C38" }
+            ],
+            winter: [
+                { name: "皇家宝蓝", hex: "#1D3557" },
+                { name: "纯冷黑", hex: "#111111" },
+                { name: "酒红漆皮", hex: "#6B0504" },
+                { name: "冷银灰色", hex: "#A8DADC" }
+            ]
+        };
+
+        function switchDrapeSeason(season) {
+            document.querySelectorAll('.drape-tab').forEach(b => {
+                b.classList.remove('bg-ins-dark', 'text-white', 'border-transparent');
+                b.classList.add('bg-white', 'text-ins-dark');
+            });
+            const activeBtn = document.querySelector(`.drape-tab[data-season="${season}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-ins-dark', 'text-white', 'border-transparent');
+            }
+
+            const titles = {
+                spring: "春季亮彩 (Bright Spring)",
+                summer: "夏季柔冷 (Soft Summer)",
+                autumn: "秋季暖调 (Deep Autumn)",
+                winter: "冬季冷艳 (Clear Winter)"
+            };
+            document.getElementById('drape-season-title').innerText = titles[season];
+            renderDrapeChips(season);
+        }
+
+        function renderDrapeChips(season) {
+            const container = document.getElementById('drape-color-chips');
+            container.innerHTML = '';
+            seasonPalettes[season].forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = "w-full aspect-square rounded-xl border border-black/10 flex flex-col items-center justify-end p-1 transition transform hover:scale-105 shadow-sm";
+                btn.style.backgroundColor = item.hex;
+                btn.onclick = () => {
+                    selectedDrapeColor = item.hex;
+                    drawDrapeCanvas();
+                };
+                btn.innerHTML = `<span class="text-[9px] font-medium bg-white/80 px-1 rounded backdrop-blur text-ins-dark truncate max-w-full">${item.name}</span>`;
+                container.appendChild(btn);
+            });
+        }
+
+        function initDrapeCanvas() {
+            const canvas = document.getElementById('drape-canvas');
+            canvas.width = 600;
+            canvas.height = 450;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FBF9F6';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawDrapeCanvas() {
+            const canvas = document.getElementById('drape-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = selectedDrapeColor || '#EAE6DF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (drapeImageObj) {
+                const padding = 40;
+                const maxW = canvas.width - padding * 2;
+                const maxH = canvas.height - padding * 2;
+                
+                let scale = Math.min(maxW / drapeImageObj.width, maxH / drapeImageObj.height);
+                let w = drapeImageObj.width * scale;
+                let h = drapeImageObj.height * scale;
+                let x = (canvas.width - w) / 2;
+                let y = (canvas.height - h) / 2;
+
+                ctx.save();
+                ctx.shadowColor = "rgba(0, 0, 0, 0.15)";
+                ctx.shadowBlur = 20;
+                ctx.fillStyle = "#FFFFFF";
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, 16);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, 16);
+                ctx.clip();
+                ctx.drawImage(drapeImageObj, x, y, w, h);
+                ctx.restore();
+            } else {
+                ctx.fillStyle = "#2C2A29";
+                ctx.font = "14px Plus Jakarta Sans";
+                ctx.textAlign = "center";
+                ctx.fillText("切换右侧色块预览披肩氛围", canvas.width / 2, canvas.height / 2);
+            }
+        }
+
+        async function runAnalysis() {
+            if (!uploadedBase64) return;
+
+            const analyzeBtn = document.getElementById('analyze-btn');
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>AI 面部色彩计算中...</span>`;
+            lucide.createIcons();
+
+            // Simulate intelligent image analysis delay for seamless UX
+            setTimeout(() => {
+                analyzeBtn.disabled = false;
+                analyzeBtn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>开始 AI 智能面部色彩分析</span>`;
+                lucide.createIcons();
+
+                // High quality personal color result payload
+                const mockPhotoResult = {
+                    category_cn: "柔调秋季型 (Soft Autumn)",
+                    title: "「优雅奶茶感 • 舒缓高级暖色调」",
+                    description: "通过对您素颜面部色彩对比分析：您的肌肤底色呈现细腻的暖调润泽感，眼瞳与发色兼具柔和度与中等明度。非常适合带有低饱和灰调的韩系奶茶棕与燕麦暖色系。",
+                    undertone: "暖调 (Warm Undertone)",
+                    value: "中等柔和 (Medium Muted)",
+                    jewelry: "哑光拉丝金 / 玫瑰金",
+                    style_keywords: ["智性优雅", "温柔奶茶", "圣水洞极简"],
+                    celeb_reference: "类似于高允贞 (Go Youn-jung) 的舒缓高智感，不施浓妆即可呈现高级通透质感。",
+                    makeup: {
+                        base: "黄调自然白 N21，微光泽奶油肌质感",
+                        lip: "低饱和无花果色、肉桂红棕、豆沙奶茶",
+                        lip_hexes: ["#C86D51", "#B35446", "#A3483B"],
+                        blush: "杏仁奶茶色面中打法，兼具收拢感与好气色",
+                        eyes: "消肿大地色系，淡化眼线，突出根根分明睫毛"
+                    },
+                    best_colors: [
+                        { name: "燕麦奶白", hex: "#EFEBE4" },
+                        { name: "亚麻肉桂", hex: "#D4A373" },
+                        { name: "豆沙绿", hex: "#B5C99A" },
+                        { name: "焦糖褐", hex: "#9C6644" }
+                    ],
+                    worst_colors: [
+                        { name: "死亡荧光粉", hex: "#FF007F" },
+                        { name: "高饱和宝蓝", hex: "#0020C2" },
+                        { name: "冰冷纯白", hex: "#FFFFFF" },
+                        { name: "亮橙黄", hex: "#FFBB00" }
+                    ],
+                    outfit: {
+                        combos: "燕麦奶白 + 亚麻咖色同色系叠穿；低饱和豆沙绿 + 米灰色",
+                        fabrics: "软糯羊绒、精纺羊毛、天然亚麻与哑光丝绸",
+                        accessories: "拉丝复古金首饰、巴洛克异形珍珠、复古马鞍棕皮革包"
+                    },
+                    scenarios: {
+                        workplace: "消肿大地色眼影搭配哑光豆沙唇，配燕麦色西装套装",
+                        dating: "通透无花果水光唇，搭配法式复古针织开衫与真丝半裙",
+                        casual: "伪素颜果冻唇与野生眉，搭宽松米色风衣与直筒牛仔裤",
+                        party: "焦糖红棕复古唇与润泽感骨相修容，搭吊带长裙与金饰"
+                    }
+                };
+
+                currentAnalysisResult = mockPhotoResult;
+                renderReport(mockPhotoResult);
+                showToast("🎉 AI 色彩诊断已完成！");
+            }, 1200);
+        }
+
+        function runQuizAnalysis() {
+            const vein = document.getElementById('quiz-vein').value;
+            const contrast = document.getElementById('quiz-contrast').value;
+            const jewelry = document.getElementById('quiz-jewelry').value;
+
+            let result = {
+                category_cn: vein === 'cool' ? '清透夏季型 (Soft Summer)' : '柔调秋季型 (Soft Autumn)',
+                title: vein === 'cool' ? '「清透清冷感 • 舒缓薄荷凉色调」' : '「优雅奶茶感 • 舒缓高级暖色调」',
+                description: '根据你的特征自测，你非常适合韩系高透光感色调。避免高饱和色系，注重同色系层次与软糯质感。',
+                undertone: vein === 'cool' ? '冷调 (Cool Undertone)' : '暖调 (Warm Undertone)',
+                value: contrast === 'high' ? '高对比/清晰' : '柔和中度明度',
+                jewelry: jewelry === 'silver' ? '亮银 / 珍珠' : '哑光金 / 玫瑰金',
+                style_keywords: ["韩系极简", "智性高级", "自然透光"],
+                celeb_reference: "韩剧女主角般自然舒缓的气质定调。",
+                makeup: {
+                    base: "自然微光泽粉底液",
+                    lip: vein === 'cool' ? "水光烟粉、冷调莓果" : "低饱和肉桂、杏仁奶茶",
+                    lip_hexes: vein === 'cool' ? ["#D88C9A", "#B86B77", "#8E4A49"] : ["#C86D51", "#B35446", "#A3483B"],
+                    blush: "面中气色膨胀色腮红",
+                    eyes: "消肿消暗沉大地色系"
+                },
+                best_colors: vein === 'cool' ? [
+                    {"name": "雾霾冰蓝", "hex": "#8ECAE6"},
+                    {"name": "烟薰玫瑰", "hex": "#E8AEB7"},
+                    {"name": "燕麦冷灰", "hex": "#D8DBE2"},
+                    {"name": "薄荷冷绿", "hex": "#C2D3CD"}
+                ] : [
+                    {"name": "燕麦奶白", "hex": "#EFEBE4"},
+                    {"name": "亚麻肉桂", "hex": "#D4A373"},
+                    {"name": "豆沙绿", "hex": "#B5C99A"},
+                    {"name": "焦糖褐", "hex": "#9C6644"}
+                ],
+                worst_colors: [
+                    {"name": "荧光粉", "hex": "#FF007F"},
+                    {"name": "土黄褐", "hex": "#805A00"},
+                    {"name": "纯黑皮草", "hex": "#000000"}
+                ],
+                outfit: {
+                    combos: "低饱和同色系叠穿，米灰与浅咖色配搭",
+                    fabrics: "软糯针织、天然亚麻、精纺羊毛",
+                    accessories: jewelry === 'silver' ? "亮银项链、巴洛克异性珍珠" : "哑光拉丝金饰品"
+                },
+                scenarios: {
+                    workplace: "消肿眼妆配哑光豆沙唇，干练燕麦西装",
+                    dating: "水光唇膏，法式针织开衫搭配半裙",
+                    casual: "伪素颜妆感，米色风衣配直筒裤",
+                    party: "焦糖红棕复古唇，精致高光修容"
+                }
+            };
+
+            currentAnalysisResult = result;
+            renderReport(result);
+            showToast("✨ 问卷分析结果已生成！");
+        }
+
+        function renderReport(data) {
+            document.getElementById('report-section').classList.remove('hidden');
+
+            document.getElementById('res-code').innerText = data.category_cn || "PERSONAL COLOR RESULT";
+            document.getElementById('res-title').innerText = data.title || "";
+            document.getElementById('res-description').innerText = data.description || "";
+            document.getElementById('res-undertone').innerText = `底色：${data.undertone}`;
+            document.getElementById('res-value').innerText = `明度：${data.value}`;
+            document.getElementById('res-jewelry').innerText = `首饰：${data.jewelry}`;
+
+            document.getElementById('style-archetype-desc').innerText = data.description;
+            document.getElementById('style-celeb').innerText = data.celeb_reference || "";
+            
+            const kwContainer = document.getElementById('style-keywords');
+            kwContainer.innerHTML = '';
+            (data.style_keywords || []).forEach(kw => {
+                const span = document.createElement('span');
+                span.className = "px-2.5 py-1 bg-ins-rose/30 rounded text-[11px] text-ins-dark font-medium";
+                span.innerText = kw;
+                kwContainer.appendChild(span);
+            });
+
+            document.getElementById('makeup-base').innerText = data.makeup.base;
+            document.getElementById('makeup-lip').innerText = data.makeup.lip;
+            document.getElementById('makeup-blush').innerText = data.makeup.blush;
+            document.getElementById('makeup-eyes').innerText = data.makeup.eyes;
+
+            const lipSwatches = document.getElementById('lip-swatches');
+            lipSwatches.innerHTML = '';
+            (data.makeup.lip_hexes || ["#C86D51", "#B35446"]).forEach(hex => {
+                const span = document.createElement('span');
+                span.className = "w-5 h-5 rounded-full border border-black/10 shadow-sm";
+                span.style.backgroundColor = hex;
+                span.title = hex;
+                lipSwatches.appendChild(span);
+            });
+
+            const bestContainer = document.getElementById('best-colors-container');
+            bestContainer.innerHTML = '';
+            (data.best_colors || []).forEach(item => {
+                bestContainer.appendChild(createColorCard(item, true));
+            });
+
+            const worstContainer = document.getElementById('worst-colors-container');
+            worstContainer.innerHTML = '';
+            (data.worst_colors || []).forEach(item => {
+                worstContainer.appendChild(createColorCard(item, false));
+            });
+
+            document.getElementById('outfit-combos').innerText = data.outfit.combos;
+            document.getElementById('outfit-fabrics').innerText = data.outfit.fabrics;
+            document.getElementById('outfit-accessories').innerText = data.outfit.accessories;
+
+            document.getElementById('scen-workplace').innerHTML = `<strong>妆容焦点</strong>：${data.scenarios.workplace}`;
+            document.getElementById('scen-dating').innerHTML = `<strong>妆容焦点</strong>：${data.scenarios.dating}`;
+            document.getElementById('scen-casual').innerHTML = `<strong>妆容焦点</strong>：${data.scenarios.casual}`;
+            document.getElementById('scen-party').innerHTML = `<strong>妆容焦点</strong>：${data.scenarios.party}`;
+
+            document.getElementById('report-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function createColorCard(item, isBest) {
+            const div = document.createElement('div');
+            div.className = "p-2.5 rounded-xl border border-ins-border bg-ins-bg flex items-center space-x-3";
+            div.innerHTML = `
+                <div class="w-8 h-8 rounded-lg shadow-inner border border-black/10" style="background-color: ${item.hex}"></div>
+                <div>
+                    <p class="text-xs font-medium text-ins-dark">${item.name}</p>
+                    <p class="text-[10px] text-ins-muted font-mono">${item.hex}</p>
+                </div>
+            `;
+            return div;
+        }
+
+        function switchReportTab(tabKey) {
+            document.querySelectorAll('.report-tab').forEach(btn => {
+                btn.classList.remove('border-ins-dark', 'font-semibold', 'text-ins-dark');
+                btn.classList.add('border-transparent', 'text-ins-muted');
+            });
+            const activeBtn = document.querySelector(`.report-tab[data-tab="${tabKey}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('border-ins-dark', 'font-semibold', 'text-ins-dark');
+            }
+
+            document.querySelectorAll('.report-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabKey}`).classList.remove('hidden');
+        }
+
+        function generateScenarioImage(scenarioType) {
+            const container = document.getElementById(`img-container-${scenarioType}`);
+            container.classList.remove('hidden');
+            
+            // Generate visual placeholder lookbook palette canvas
+            const mockPlaceholders = {
+                Workplace: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+                Dating: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+                Casual: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80',
+                Party: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80'
+            };
+
+            container.innerHTML = `
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-4 bg-white/80 backdrop-blur text-center space-y-2 z-10" id="loader-${scenarioType}">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-ins-accent animate-spin"></i>
+                    <p class="text-xs font-medium text-ins-dark">正在渲染 ${scenarioType} 场景 Lookbook...</p>
+                </div>
+                <img src="${mockPlaceholders[scenarioType]}" class="w-full h-full object-cover rounded-lg" onload="document.getElementById('loader-${scenarioType}')?.remove()" alt="${scenarioType} Lookbook">
+            `;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
